@@ -12,6 +12,7 @@ For any design task, invoke the matching skill:
 |---|---|
 | "deck", "slides", "presentation", "pitch deck" | `/make-deck` |
 | "prototype", "clickable", "app mockup", "interactive" | `/interactive-prototype` |
+| "landing", "landing page", "homepage", "marketing page", "лендинг" | `/landing-page` |
 | "wireframe", "lo-fi", "sketches", "option ideas" | `/wireframe` |
 | "animation", "motion", "video", "animated" | `/animated-video` |
 | "design system", "style guide", "tokens" | `/create-design-system` |
@@ -31,9 +32,9 @@ Also ALWAYS invoke `Skill: superpowers:brainstorming` before any new creative ta
 
 ## Agent-autonomy discipline (Phase 0 pre-flight)
 
-**Before asking the user anything**, every workflow skill (`make-deck`, `interactive-prototype`, `wireframe`, `animated-video`, `create-design-system`) runs a silent Phase 0:
+**Before asking the user anything**, every workflow skill (`make-deck`, `interactive-prototype`, `wireframe`, `animated-video`, `create-design-system`, `landing-page`) runs a silent Phase 0:
 
-1. `Read .claude/design-tokens.json` if exists (project-level)
+1. `Read DESIGN.md` at the project root and `.claude/design-tokens.json` if they exist (project-level)
 2. `Bash(ls ~/.claude/design-systems/ 2>/dev/null)` — org-level registry. If brief mentions a brand name matching a folder, **auto-apply** without asking
 3. `Glob` codebase tokens at project root: `**/tailwind.config.*`, `**/theme.{ts,js,json}`, `**/tokens.{css,scss}`, `**/_variables.*`
 4. Scan brief/attachments for: github URL → `Skill: ingest-github`; Figma URL → `Skill: ingest-figma`; image → `Skill: ingest-screenshot`; `.md`/`.pdf` → `Read`
@@ -47,7 +48,8 @@ Store reusable brand systems at `~/.claude/design-systems/<name>/`:
 ```
 ~/.claude/design-systems/
 ├── acme/
-│   ├── tokens.json       # required
+│   ├── DESIGN.md         # preferred: tokens + prose rules (Google's DESIGN.md format)
+│   ├── tokens.json       # required if there is no DESIGN.md
 │   └── preview.html      # optional visual reference
 ├── company-x/
 │   └── tokens.json

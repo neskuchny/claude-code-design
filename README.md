@@ -39,6 +39,7 @@ Skills that produce the five primary output kinds. All trigger by keyword in the
 | `/interactive-prototype` | a clickable app mockup | Scaffolds a React+Babel (pinned 18.3.1 + `@babel/standalone` 7.29.0 with integrity hashes) inside `<DeviceFrame kind="ios|android|mac|browser">`. Uses component-prefixed style names (`headerStyles`, `cardStyles`) to avoid Babel multi-file collisions. Transitions via `<Transition>` from `animations.jsx`. |
 | `/wireframe` | to explore 3+ options side-by-side | Greyscale variations on a `<DesignCanvas columns=N>` grid. Placeholders instead of SVG-drawn imagery. Mixes conservative and novel patterns per the original spec's variation guidelines. |
 | `/animated-video` | a motion reel, product intro, explainer | Composes scenes with `<Stage duration width height>` + `<Sprite start end easing>` + `useTime()` / `useSprite()` (Remotion-compatible API). Auto-scale canvas, built-in scrubber with play/pause, postMessage `{seekMs}` protocol for frame export. MP4 path delegates to `remotion-best-practices`. |
+| `/landing-page` | a landing page, homepage, marketing page | Writes the page's `DESIGN.md` first (Google's open format: YAML tokens + prose rules), then one responsive HTML file with `data-band` sections. References distilled from the 134 DESIGN.md files of VoltAgent/awesome-design-md (MIT): band sequences by page goal, hero types, craft rules with how many sites hold each, 13 style families with files to study. `landing-audit.js` checks one H1, no horizontal scroll, one filled CTA per band, WCAG contrast, tap targets, line length, overused fonts — at 1440 and 390. |
 | `/create-design-system` | to extract or build a brand | Reads `theme.*`, `tokens.*`, `tailwind.config.*`, `_variables.*` from a codebase; or builds from brief via `frontend-design`. Renders a living style guide with sections tagged `data-design-group` (Colors / Type / Spacing / Components / Brand). Offers to persist to the cross-project registry (see below). |
 
 ### Context ingestion
@@ -50,7 +51,7 @@ When the brief references an external source, these skills load it before the wo
 | `/ingest-github <url>` | github.com repo | `gh repo clone --depth 1 --branch <ref>` into `/tmp`, then `Glob` + `Read` across theme/tokens/tailwind files, regex-extract hex colors + fonts + spacing + radii, write `artifacts/ingested/<repo>-tokens.json` |
 | `/ingest-screenshot <path>` | PNG / JPG / WebP | Multimodal `Read` loads the image; Claude's vision infers dominant colors (hex approximate), typography family, component patterns, spacing rhythm. Output includes per-category `confidence` flags |
 | `/ingest-figma <url>` | figma.com file/frame | Requires `FIGMA_TOKEN` env var. `curl` to `/v1/files/{key}/nodes?ids={id}` + `/v1/files/{key}/styles`. SVG fallback path for users without a token |
-| `/use-design-system <name>` | `~/.claude/design-systems/<name>/` | Loads tokens.json from the cross-project registry into `.claude/design-tokens.json` for the current project |
+| `/use-design-system <name>` | `~/.claude/design-systems/<name>/` | Loads `DESIGN.md` (preferred) or `tokens.json` from the cross-project registry into the current project |
 
 ### Iteration
 
@@ -112,7 +113,7 @@ claude-code-design/
 │   ├── export-pptx.mjs                 # puppeteer + pptxgenjs
 │   ├── export-pdf.mjs                  # puppeteer Page.pdf
 │   └── make-assets-index.mjs           # assets.html generator
-├── test/                               # smoke tests (deck, canvas, stage)
+├── test/                               # smoke tests (deck, canvas, stage, landing)
 ├── package.json                        # dev deps: pptxgenjs, puppeteer
 └── artifacts/                          # user work (git-ignored)
 ```
@@ -122,7 +123,8 @@ Cross-project brand registry (lives outside the repo, shared across all Claude C
 ```
 ~/.claude/design-systems/
 ├── <name>/
-│   ├── tokens.json           # required — colors, fonts, spacing, radii, shadows
+│   ├── DESIGN.md             # tokens in YAML front matter + prose rules (preferred)
+│   ├── tokens.json           # flat tokens — required if there is no DESIGN.md
 │   └── preview.html          # optional visual reference
 ```
 

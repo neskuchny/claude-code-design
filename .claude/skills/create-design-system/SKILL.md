@@ -90,6 +90,12 @@ Write `.claude/design-tokens.json` for future skills in THIS project to referenc
 
 Subsequent `/make-deck`, `/interactive-prototype` skills should `Read` this file to auto-apply.
 
+Also write `artifacts/DESIGN.md` — the same tokens as YAML front matter plus the prose rules (Overview,
+Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts, in that order).
+Format and lint: `.claude/skills/landing-page/references/design-md.md`. The prose is what keeps the
+next artifact consistent: say where the primary colour appears and where it never does, the tracking
+rule, which element gets which radius, hairline or shadow.
+
 ## Phase 5 — Offer registry save (cross-project reuse)
 
 If the system is brand-specific (not generic "minimal monochrome" but e.g. "Acme Corp"), ask:
@@ -98,7 +104,7 @@ If the system is brand-specific (not generic "minimal monochrome" but e.g. "Acme
 
 If yes:
 1. `Bash(mkdir -p ~/.claude/design-systems/<slug>)`
-2. Copy `tokens.json` and `artifacts/design-system.html` → `~/.claude/design-systems/<slug>/`
+2. Copy `tokens.json`, `artifacts/DESIGN.md` and `artifacts/design-system.html` (as `preview.html`) → `~/.claude/design-systems/<slug>/`
 3. Report: "Saved to registry. Future projects can `/use-design-system <slug>` or auto-detect via brand keyword in brief."
 
 The registry format:

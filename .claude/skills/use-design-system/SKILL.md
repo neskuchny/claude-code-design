@@ -17,18 +17,24 @@ Load an org-level design system from `~/.claude/design-systems/<name>/` into the
    `Bash(test -d ~/.claude/design-systems/$0 && echo ok || echo missing)`.
    If missing → tell the user, list what's available, stop.
 
-3. Read the tokens file:
-   `Read ~/.claude/design-systems/$0/tokens.json`
+3. Read what the entry has. `DESIGN.md` wins when both exist — it carries the rules (one filled CTA per
+   band, tracking, which radius goes where), not only the values:
+   `Bash(ls ~/.claude/design-systems/$0/)`, then `Read ~/.claude/design-systems/$0/DESIGN.md` and/or
+   `Read ~/.claude/design-systems/$0/tokens.json`.
 
 4. Copy to project-level for faster subsequent reads:
    ```
    Bash(mkdir -p .claude)
-   Bash(cp ~/.claude/design-systems/$0/tokens.json .claude/design-tokens.json)
+   Bash(cp ~/.claude/design-systems/$0/DESIGN.md .claude/DESIGN.md)          # if present
+   Bash(cp ~/.claude/design-systems/$0/tokens.json .claude/design-tokens.json) # if present
    ```
+   Entry with only a DESIGN.md: also write `.claude/design-tokens.json` from its front matter
+   (`colors`, `typography` → `fonts`, `spacing`, `rounded` → `radii`) so skills that read only
+   tokens keep working. Never overwrite a `DESIGN.md` at the project root — that is the project's own.
 
 5. If `~/.claude/design-systems/$0/preview.html` exists, offer to open it for visual reference via `/preview ~/.claude/design-systems/$0/preview.html` — lets the user remember what the system looks like before starting work.
 
-6. Report: "Loaded design system `$0` — colors, fonts, spacing, radii written to `.claude/design-tokens.json`. Subsequent `/make-deck`, `/interactive-prototype`, `/wireframe` will use it automatically."
+6. Report: "Loaded design system `$0` — written to `.claude/DESIGN.md` and/or `.claude/design-tokens.json`. Subsequent `/make-deck`, `/interactive-prototype`, `/wireframe`, `/landing-page` will use it automatically."
 
 ## When to NOT use this skill
 
@@ -40,7 +46,8 @@ Load an org-level design system from `~/.claude/design-systems/<name>/` into the
 ```
 ~/.claude/design-systems/
 ├── acme/
-│   ├── tokens.json           # required
+│   ├── DESIGN.md             # preferred — see .claude/skills/landing-page/references/design-md.md
+│   ├── tokens.json           # required if there is no DESIGN.md
 │   └── preview.html          # optional
 ├── company-x/
 │   └── tokens.json

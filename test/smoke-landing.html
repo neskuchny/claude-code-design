@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Smoke: landing-page skeleton + landing-audit.js</title>
+  <!-- Fixture for .claude/skills/landing-page/landing-audit.js: it must return OK at 1440 and 390.
+       Placeholder copy on purpose: no invented customers, logos or numbers. -->
+  <style>
+    :root {
+      --canvas: #fbfaf7; --surface: #ffffff; --ink: #191a1c; --ink-mute: #56595f;
+      --hairline: #e6e3dc; --primary: #1f4fd8; --on-primary: #ffffff; --band-dark: #15171a; --on-dark: #f3f1ec; --on-dark-mute: #a9adb4;
+      --display: "Instrument Sans", "Helvetica Neue", sans-serif; --text: "Instrument Sans", "Helvetica Neue", sans-serif;
+      --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+      --s-band: 120px; --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 17px/1.55 var(--text); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    a { color: inherit; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: var(--r-pill); font-weight: 600; font-size: 16px; text-decoration: none; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline); }
+    .band-dark .btn-ghost { color: var(--on-dark); box-shadow: inset 0 0 0 1px #3a3e44; }
+    .eyebrow { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 16px; }
+    h1, h2, h3 { font-family: var(--display); margin: 0; }
+    h1 { font-size: 64px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; max-width: 14ch; }
+    h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; max-width: 20ch; }
+    h3 { font-size: 20px; line-height: 1.3; font-weight: 600; }
+    p { max-width: 62ch; }
+    .lede { font-size: 20px; color: var(--ink-mute); margin: 24px 0 32px; }
+    section { padding: var(--s-band) 0; }
+
+    header[data-band] { position: sticky; top: 0; background: rgba(251,250,247,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); z-index: 2; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+    header nav { display: flex; gap: 8px; align-items: center; }
+    header nav a.link { padding: 10px 12px; text-decoration: none; color: var(--ink-mute); min-height: 44px; display: inline-flex; align-items: center; }
+    .logo { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .shot { aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hairline);
+            box-shadow: 0 1px 2px rgba(25,26,28,0.06), 0 12px 32px -12px rgba(25,26,28,0.18); display: grid; place-items: center; color: var(--ink-mute); font-size: 15px; }
+
+    .proof { padding: 48px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .proof .wrap { display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; color: var(--ink-mute); font-size: 15px; }
+    .logo-slot { width: 120px; height: 32px; border-radius: var(--r-sm); background: #efece5; }
+
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 28px; }
+    .card p { color: var(--ink-mute); margin: 12px 0 0; font-size: 16px; }
+
+    .band-dark { background: var(--band-dark); color: var(--on-dark); }
+    .band-dark .eyebrow, .band-dark .lede { color: var(--on-dark-mute); }
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; padding: 0; list-style: none; }
+    .steps li { border-top: 1px solid #33373d; padding-top: 20px; color: var(--on-dark-mute); }
+    .steps li::before { counter-increment: s; content: "0" counter(s); display: block; font-variant-numeric: tabular-nums; color: var(--on-dark); margin-bottom: 8px; }
+
+    .final { text-align: center; }
+    .final h2, .final p { margin-left: auto; margin-right: auto; }
+    .final .actions { justify-content: center; }
+
+    footer[data-band] { border-top: 1px solid var(--hairline); padding: 48px 0; font-size: 15px; color: var(--ink-mute); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    footer a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+
+    @media (max-width: 900px) {
+      :root { --s-band: 80px; }
+      h1 { font-size: 44px; } h2 { font-size: 32px; }
+      .hero .wrap, .grid3, .steps { grid-template-columns: 1fr; }
+      header nav a.link { display: none; }
+    }
+    @media (max-width: 480px) {
+      :root { --s-band: 64px; }
+      h1 { font-size: 38px; } .lede { font-size: 18px; }
+      .actions .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header data-band="nav">
+    <div class="wrap">
+      <a class="logo" href="#">Product</a>
+      <nav aria-label="Main">
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#features">Features</a>
+        <a class="btn btn-ghost" href="#start">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" data-band="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">For teams that meet a lot</p>
+          <h1>Every meeting ends with a task list</h1>
+          <p class="lede">One sentence on the outcome the visitor gets, in their words. Second sentence on how, without jargon.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#start">Start free</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="shot" role="img" aria-label="Product screenshot placeholder">[product screenshot]</div>
+      </div>
+    </section>
+
+    <section class="proof" data-band="proof" aria-label="Customers">
+      <div class="wrap">
+        <span>[Real customer logos go here — none invented]</span>
+        <span class="logo-slot" aria-hidden="true"></span>
+        <span class="logo-slot" aria-hidden="true"></span>
+        <span class="logo-slot" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section id="features" data-band="features">
+      <div class="wrap">
+        <p class="eyebrow">What changes</p>
+        <h2>Three things the visitor stops doing by hand</h2>
+        <div class="grid3">
+          <div class="card"><h3>Outcome one</h3><p>What the product does, stated as the result the visitor sees.</p></div>
+          <div class="card"><h3>Outcome two</h3><p>One concrete mechanism per card. No adjectives without a fact behind them.</p></div>
+          <div class="card"><h3>Outcome three</h3><p>If a number belongs here, it comes from the client, with its source.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark" id="how" data-band="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps from call to done</h2>
+        <ol class="steps">
+          <li>Step one, described as an action the visitor takes.</li>
+          <li>Step two, what the product does in response.</li>
+          <li>Step three, what the visitor gets at the end.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="final" id="start" data-band="final-cta">
+      <div class="wrap">
+        <h2>Ask for the one action again</h2>
+        <p class="lede">Remove the last doubt: what happens after the click, what it costs, how to leave.</p>
+        <div class="actions"><a class="btn btn-primary" href="#">Start free</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-band="footer">
+    <div class="wrap">
+      <span>Product · placeholder legal line</span>
+      <span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></span>
+    </div>
+  </footer>
+</body>
+</html>
