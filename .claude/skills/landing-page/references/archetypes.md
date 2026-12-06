@@ -5,15 +5,19 @@ when the client has no design system: pick the family that matches the audience 
 **one or two** "study first" files (prose sections only), and write the page's own DESIGN.md.
 Study the craft, not the costume — see `design-md.md` § "Studying the reference collection".
 
-Read a file: `git clone --depth 1 https://github.com/VoltAgent/awesome-design-md /tmp/awesome-design-md`,
-then `Read /tmp/awesome-design-md/design-md/<name>/DESIGN.md`.
+Read a file: clone once into a temporary folder (the session's scratchpad if it has one, otherwise
+`/tmp`) — `git clone --depth 1 https://github.com/VoltAgent/awesome-design-md <tmp>/awesome-design-md` —
+then `Read <tmp>/awesome-design-md/design-md/<name>/DESIGN.md`.
+
+The "Signature" column is a summary across the family; single files differ. Where a file contradicts
+its row, trust the file.
 
 | Family | Fits | Signature | Study first | Also in the family |
 |---|---|---|---|---|
 | **Dark developer tool** (16) | dev tools, infra, CLIs | near-black base with a ladder of lighter surfaces, one bright accent, 4–8px buttons, mono labels, product or terminal hero | `linear.app`, `raycast`, `vite` | `nuxt`, `voltagent`, `warp`, `clickhouse`, `composio`, `hashicorp`, `langchain`, `resend`, `sanity`, `retool`, `sentry`, `opencode.ai`, `ollama` |
-| **Light developer / docs** (25) | SaaS for builders, APIs, docs | white or warm paper, ink CTA, hairline grids instead of cards, negative tracking, mono eyebrow | `tailwindcss`, `vercel`, `prisma`, `docker` | `v0`, `supabase`, `svelte`, `mintlify`, `mongodb`, `netlify`, `github`, `gitlab`, `gitbook`, `expo`, `huggingface`, `jenkins`, `cal`, `cursor`, `circleci`, `bitbucket`, `posthog`, `replicate`, `replit`, `planetscale`, `storybook` |
+| **Light developer / docs** (26) | SaaS for builders, APIs, docs, publishing platforms | white or warm paper, ink CTA, hairline grids instead of cards, negative tracking, mono eyebrow | `tailwindcss`, `vercel`, `prisma`, `docker` | `v0`, `supabase`, `svelte`, `mintlify`, `mongodb`, `netlify`, `github`, `gitlab`, `gitbook`, `ghost`, `expo`, `huggingface`, `jenkins`, `cal`, `cursor`, `circleci`, `bitbucket`, `posthog`, `replicate`, `replit`, `planetscale`, `storybook` |
 | **AI lab / AI product** (14) | AI products, research, assistants | monochrome chrome with colour only in imagery, serif or light display, prompt field as hero | `openai`, `anthropic`, `perplexity` | `claude`, `mistral.ai`, `cohere`, `deepseek`, `x.ai`, `together.ai`, `minimax`, `midjourney`, `gemini`, `arc`, `character` |
-| **Warm editorial** (7) | content products, wellbeing, **nonprofits**, community | cream canvas, tinted ink, light display weights, generous reading column, real photography | `ghost`, `intercom`, `lovable` | `elevenlabs`, `basecamp`, `mastercard`, `oura` |
+| **Warm editorial** (6) | content products, wellbeing, **nonprofits**, community | cream or tinted-paper canvas (`#f3f0ee`…`#f7f4ed`), warm near-black ink, display at 300–600 and never bold (`elevenlabs`, `oura` 300; `intercom`, `mastercard` 500; `lovable` 480–600), hairlines or flat tone instead of shadows, generous reading column, real photography | `lovable`, `intercom`, `oura` | `elevenlabs`, `basecamp`, `mastercard` |
 | **Friendly product SaaS** (13) | team tools, SMB software | pastel blocks behind screenshots, pill buttons, coloured chapters returning to white, closing band with a big CTA | `airtable`, `loom`, `notion` | `miro`, `monday`, `mixpanel`, `todoist`, `zapier`, `clay`, `slack`, `jobright`, `superhuman`, `sketch` |
 | **Fintech trust** (12) | finance, payments, insurance, **mortgage/payment terms** | one action colour used sparingly, light display, numeric discipline, featured tier by inversion | `stripe`, `mercury`, `ramp` | `wise`, `squareup`, `coinbase`, `chase`, `nerdwallet`, `binance`, `kraken`, `revolut`, `paypal` |
 | **Enterprise** (10) | B2B, consulting, data platforms | tight band padding, square or 2–4px corners, tone steps instead of cards, logos and compliance early | `snowflake`, `oracle`, `databricks` | `ibm`, `mckinsey`, `deloitte`, `algolia`, `nvidia`, `sap`, `palantir` |
@@ -41,7 +45,7 @@ Picked by the five readers for what a landing page can take from them:
 | `databricks` | logos right under the hero, mono eyebrows, tinted multi-layer shadows, bands without borders |
 | `basecamp` | fluid type without breakpoints, emphasis on the customer's words, underline every link |
 | `docker` | the whole homepage named band by band, filled + outline of one height, 128px closing band |
-| `ghost` | one accent per page, saved for the finale; 672px reading column; "headline = two short phrases" |
+| `ghost` | one accent per page, saved for the finale; 672px reading column; "headline = two short phrases". Take the structure, not the look: white page, Inter 700 |
 | `gitbook` | a white page without colour bands: 120px between sections, 200px before the finale |
 | `figma` | colour blocks as chapters, back to white between them, edge-to-edge on phones |
 | `gamma` | the reusable feature-row recipe and a narrative page |
@@ -57,10 +61,11 @@ Close behind: `snowflake` (complete B2B page, two-tone headline), `ramp` (restra
 
 ## For this workspace's first clients
 
-- **Nonprofit (НКО)** — *Warm editorial* for the frame (`ghost`, `intercom`, `lovable`), photography
-  handled as in *Commerce / photo-first* (`airbnb`), the donation amounts and report numbers with
-  *Fintech* numeric discipline (`stripe`). Real people only with consent; no invented beneficiaries,
-  sums or outcomes.
+- **Nonprofit (НКО)** — *Warm editorial* for the frame (`lovable`, `intercom`, `oura`), headline
+  structure and reading column from `ghost`, photography handled as in *Commerce / photo-first*
+  (`airbnb`), the donation amounts and report numbers with *Fintech* numeric discipline (`stripe`).
+  Real people only with consent; no invented beneficiaries, sums or outcomes. Donation and volunteer
+  sign-up are two different pages (`anatomy.md`).
 - **Real-estate developer (девелопер)** — *Object / premium* for the hero and gallery (`apple`, `tesla`),
   prices "from", areas and payment terms with *Fintech* numerals (`stripe`, `mercury`), the apartment
   selector and sticky "consultation" bar from *Commerce* (`airbnb`). Renders are labelled as

@@ -24,8 +24,21 @@ Most marketing homepages in the collection reduce to the same order:
 
 Cut a band you cannot fill with real material. A page of five honest bands beats ten padded ones.
 
+**Cut or placeholder — which one.** Judge each band by what it carries:
+
+| Band carries | Material missing | Do |
+|---|---|---|
+| Terms the action depends on — price, date, place, duration, requirements | any | keep the band with marked placeholders and list them as **blocking**: the page does not ship without them. Better: ask before building (Phase 1). |
+| Proof the client said exists ("we have quotes", "we report numbers") | the exact text | keep **one** labelled slot per item, not a grid of invented-looking cards |
+| Proof the client does not have | — | cut the band |
+| Anything else (features, story, team, FAQ) | more than half of its text | cut the band |
+
+Images are not counted: a photo slot labelled with what to shoot is fine in any kept band.
+
 Repeating the **same** primary action in nav, hero and closing band is normal (`todoist` does all three);
-introducing a *different* primary action halfway down is not.
+introducing a *different* primary action halfway down is not. In the nav, that action is a compact
+button — outlined or filled, but if filled it is the same colour as the hero button, so the first screen
+never shows two *different* filled actions. The audit treats the nav as its own band.
 
 ### Feature row recipe
 
@@ -84,11 +97,21 @@ gallery → details rows → price + buy as a sticky bar on phones (`meta`, `air
 **Event / registration:** nav → hero (date, place, one action) → speakers/program → who it is for →
 practical info (where, how much, what to bring) → closing registration → footer.
 
-**Nonprofit — donate or volunteer:** nav (with "Donate" always visible) → hero (the people helped,
-real photo, one sentence of what a gift does) → what the money does, in concrete units the
-organisation itself reports → one story with a real person's consent → accountability (reports,
-registration, where to read the annual report) → ways to help (donate / volunteer / partner, but one
-filled button) → closing donate band with amount presets → footer with legal details.
+**Nonprofit — donate:** nav (with "Donate" always visible) → hero (real photo of the people or the work
+if the organisation has one with consent, otherwise type-led; one sentence of what a gift does) → what
+the money does, in concrete units the organisation itself reports → one story with a real person's
+consent → accountability (reports, registration, where to read the annual report) → ways to help
+(donate / volunteer / partner, but one filled button) → closing donate band with amount presets →
+footer with legal details.
+
+**Nonprofit — volunteer sign-up:** nav (with "Sign up for a shift" visible) → hero (what the volunteer
+does, in one line; the first step is small — "one shift", "two hours") → what a shift looks like (where,
+when, how long, what to bring, who can come — age, documents, health) → what happens after you sign up
+(confirmation, briefing, first shift) → one voice of a volunteer or coordinator, with consent → the
+organisation in two lines (registration, how long it works) → closing sign-up form (name, contact,
+preferred day; consent to personal data processing as a visible checkbox with its own label) → footer
+with legal details. The practical band is the one people scroll for — it goes right after the hero,
+not near the end. Never "Donate" as a second filled button on this page.
 
 **Real-estate developer — residential project:** nav (with "Choose an apartment" or "Get a
 consultation") → full-bleed photo/render hero of the project (renders labelled as visualisation) →

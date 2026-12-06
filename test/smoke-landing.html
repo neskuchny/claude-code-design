@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Smoke: landing-page skeleton + landing-audit.js</title>
   <!-- Fixture for .claude/skills/landing-page/landing-audit.js: it must return OK at 1440 and 390.
-       Placeholder copy on purpose: no invented customers, logos or numbers. -->
+       Placeholder copy on purpose: no invented customers, logos or numbers.
+       Offline (run-audit.cjs --offline) it warns font-not-loaded on purpose: the web font cannot load. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <style>
     :root {
       --canvas: #fbfaf7; --surface: #ffffff; --ink: #191a1c; --ink-mute: #56595f;

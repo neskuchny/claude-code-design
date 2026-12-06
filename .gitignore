@@ -14,6 +14,7 @@ dist/
 .claude/last-preview.png
 .claude/last-snapshot.json
 .claude/verify-*.png
+.claude/landing-audit/
 .claude/design-tokens.json
 .claude/.serve.pid
 .claude/answers.json

@@ -80,6 +80,19 @@ Rules of the format:
   `height`, `width`. Hover/pressed are separate entries (`button-primary-pressed`).
 - Name the action colour `primary`: without it the linter warns and agents invent one.
 
+### What the front matter cannot say — and where it goes
+
+| Need | Where |
+|---|---|
+| Phone sizes | a second typography token with a `-phone` suffix (`display-xl-phone: { fontSize: 32px, … }`); the Typography prose says below which width it replaces the desktop one |
+| Font fallbacks | `fontFamily` names the one face. The full stack — a second named face with real Cyrillic, then the generic family — goes in the Typography prose and in the CSS |
+| Border colours | keep them under `colors` (`hairline`, `line-strong`) and say in the Colors prose which borders use them. Components have no border property, so the linter may call these tokens orphaned — that warning is expected for border-only colours; any other orphan gets deleted |
+| Shadows | the exact `box-shadow` stack, written out in Elevation & Depth |
+| Language | token names and the eight section headings stay in English (the linter checks the headings); the prose may be in the client's language |
+
+The example above uses Instrument Sans, which has no Cyrillic. For a Russian page pick a face with a real
+Cyrillic design.
+
 ## What the prose must say (the part that makes pages consistent)
 
 1. **Overview** — the feel in two or three sentences and 4–7 "key characteristics", each a checkable
@@ -121,5 +134,9 @@ builds a shadow stack. They are not a client's identity:
 - The files describe live sites at one moment and several mark their own guesses ("Known Gaps").
   Treat their numbers as "what a good site does", not as measurements to copy.
 
-To read one: `git clone --depth 1 https://github.com/VoltAgent/awesome-design-md /tmp/awesome-design-md`
-then `Read /tmp/awesome-design-md/design-md/<name>/DESIGN.md` — read the prose sections, skip the YAML.
+To read one: clone once into a temporary folder (the session's scratchpad, otherwise `/tmp`) —
+`git clone --depth 1 https://github.com/VoltAgent/awesome-design-md <tmp>/awesome-design-md` — then
+`Read <tmp>/awesome-design-md/design-md/<name>/DESIGN.md`. Files written in the current format start with
+YAML front matter: skip it and read the prose. Older files have no YAML and number their sections
+("1. Visual Theme & Atmosphere" … "8. Responsive Behavior"): read the theme, typography, depth and
+Do's and Don'ts sections.

@@ -77,7 +77,9 @@ past ~1.1 (`minimax`, `revolut`).
 
 A step ratio of ~0.7 recurs: **80 / 56 / 40 / 28** (`linear.app`, `hashicorp`), 72 / 56 / 40 / 28
 (`intercom`). `tailwindcss`: never set a heading between 24 and 40px — leave a gap between body and
-display tiers. Body is 16–17px; nothing readable below 12px.
+display tiers. That is a desktop rule: on phones the display tier lands at 28–40px in most files (see
+Responsive below), and a long Russian h1 often needs 28–34px to stay within four lines.
+Body is 16–17px; nothing readable below 12px.
 
 **Families.** At most two. The second gets one narrow job: monospace for code, labels, metadata and
 counters (~20 files); a serif for the hero or quotes (`anthropic`, `mistral.ai`, `oura`, `resend`,
