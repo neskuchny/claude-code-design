@@ -101,6 +101,7 @@ claude-code-design/
 | Understand what Claude will do on my brief | [`CLAUDE.md`](./CLAUDE.md) |
 | Understand the taste + anti-pattern rules | [`CLAUDE.md`](./CLAUDE.md) "Anti-patterns" and "Scales" sections |
 | Build a reusable brand for cross-project use | Run `/create-design-system` — it offers to save to `~/.claude/design-systems/<name>/` at the end |
+| Make a landing page or homepage | `/landing-page` — writes a `DESIGN.md` first, then the page; craft rules and style families distilled from 134 real sites are in `.claude/skills/landing-page/references/` |
 | Copy a working reference | `/copy-example deck` (or `prototype`, `wireframe`, `animation`, `design-system`) |
 
 ## Common issues
